@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christening & first birthday invitation</title>
+<meta name="description" content="You're invited to a christening and first birthday celebration.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<script>
+/* =====================================================================
+   EDIT YOUR DETAILS HERE — everything on the invitation comes from this.
+   photo: a file next to this page ("photo.jpg") or a full image URL.
+   rsvp.method: "googleform" (answers go straight to your Google Form;
+                until googleForm.id is filled in, guests get a WhatsApp reply)
+                | "whatsapp" | "sms" | "email" | "form" (opens formUrl)
+   googleForm: id = your form's link (.../forms/d/e/<code>/viewform) or just that code
+               name / attending / message = the entry.NNN codes from
+               "Get pre-filled link"; yes / no = your Attending options' exact text
+   ===================================================================== */
+const CONFIG = {
+  name: "Anastasia",
+  photo: "",
+  intro: "With grateful hearts, we invite you to celebrate the",
+  occasion: "Christening & First Birthday",
+  daughter: "of our daughter",
+  dateText: "Saturday, 20 February 2027",
+  parents: "Brylle & Jenny",
+  events: [
+    { title: "The Christening", time: "10:00 AM", place: "St. Martha Parish Church", address: "Greengate Homes, Barangay Malagansang I-G, Imus, Cavite" },
+    { title: "The Reception", time: "11:00 AM", place: "The Aristocrat Restaurant", address: "Emilio Aguinaldo Highway, Barangay Anabu II-D, Imus City, Cavite" }
+  ],
+  note: "Your presence is the only gift we need",
+  rsvpBy: "31 January 2027",
+  rsvp: {
+    method: "googleform",
+    googleForm: { id: "1FAIpQLSficuemcYuIxu_HK4Sii3Q_a1sXYjt-lRpRHea2LflAkkKYfg", name: "entry.1418670422", attending: "entry.1313010431", message: "entry.1759016306", yes: "Yes", no: "No" }
+  }
+};
+</script>
+<style>
+:root{color-scheme:light;--paper:#fcf7f4;--rosebg:#f1e0db;--ink:#35262a;--soft:#6a5459;--rose:#8a3f54;--sage:#5f7259;--line:#d9bcb6;--outer:#e8d3cd;--dot:#8a3f54;--disp:"Playfair Display",Georgia,serif;--body:Lora,Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--outer);color:var(--ink);font:16px/1.55 var(--body);display:grid;place-items:center;overflow:hidden}
+.card{position:relative;width:min(430px,100vw);height:100dvh;background:var(--paper);overflow:hidden}
+@media(min-width:500px) and (min-height:640px){.card{height:min(calc(100dvh - 32px),860px);border-radius:6px;box-shadow:0 30px 70px -30px rgba(90,40,50,.45)}}
+.corner{position:absolute;width:58px;height:58px;color:var(--rose);z-index:4;pointer-events:none;opacity:.75}
+.corner.tl{top:10px;left:10px}.corner.tr{top:10px;right:10px;transform:scaleX(-1)}.corner.bl{bottom:10px;left:10px;transform:scaleY(-1)}.corner.br{bottom:10px;right:10px;transform:scale(-1)}
+.deck{position:relative;height:100%;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y proximity;scrollbar-width:none;overscroll-behavior-y:contain}
+.deck::-webkit-scrollbar{display:none}
+.pg{min-height:100%;scroll-snap-align:start;padding:36px 30px 36px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative}
+h1,h2{font-family:var(--disp);font-weight:400;font-style:italic;line-height:1.05;margin:0}
+p{margin:0}
+.leaf{width:130px;height:20px;color:var(--sage);flex:none}
+/* cover */
+.cover{background:var(--rosebg);justify-content:center;gap:9px}
+.intro{font-style:italic;font-size:16px;line-height:1.35;color:var(--soft);max-width:18em}
+.occ{font-family:var(--disp);font-size:21px;font-weight:500;color:var(--rose)}
+.dau{font-style:italic;font-size:15px;color:var(--soft)}
+.photo{width:min(54vw,206px);aspect-ratio:4/5;border-radius:999px 999px 4px 4px;border:5px solid var(--paper);box-shadow:0 0 0 1px var(--rose),0 0 0 7px var(--rosebg),0 0 0 8px var(--line);background:#ead1cb;overflow:hidden;display:grid;place-items:center;margin:12px 0 6px}
+.photo img{width:100%;height:100%;object-fit:cover}
+.ph{display:grid;justify-items:center;gap:6px;font-size:14px;font-style:italic;color:var(--soft);cursor:pointer;padding:20px}
+.ph svg{width:30px;height:30px}
+.cover h1{font-size:clamp(42px,12.5vw,52px);color:var(--ink)}
+.date{font-family:var(--disp);font-size:18px}
+/* inner */
+.inner{gap:13px}
+.inner h2{font-size:36px;color:var(--rose);margin-top:4px}
+.sub{color:var(--soft);font-style:italic;font-size:15px}
+.events{display:grid;gap:12px;width:100%}
+.ev{background:var(--rosebg);padding:16px 14px;display:grid;gap:1px;border:1px solid var(--line);outline:1px solid var(--line);outline-offset:-6px}
+.ev-t{font-family:var(--disp);font-style:italic;font-size:22px;color:var(--rose)}
+.ev-time{font-size:15px;color:var(--soft)}
+.ev-place{font-weight:500;font-size:17px}
+.ev-addr{color:var(--soft);font-size:14px;margin-bottom:10px}
+.ev-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.ev-btns .btn{flex:1 1 0;padding:0 10px;font-size:14px;white-space:nowrap}
+.note{font-family:var(--disp);font-style:italic;font-size:17px;color:var(--rose)}
+.host{font-size:15px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:3px;border:1px solid var(--rose);background:var(--rose);color:#fff;font:500 15px var(--body);text-decoration:none;cursor:pointer}
+.btn svg{width:17px;height:17px;flex:none}
+.btn.ghost{background:var(--paper);color:var(--rose)}
+.btn:focus-visible,.dots button:focus-visible,input:focus-visible,textarea:focus-visible,.choice input:focus-visible+span{outline:2px solid var(--sage);outline-offset:3px}
+form,.done{width:100%;display:grid;gap:12px;text-align:left}
+label.f{display:grid;gap:4px;font-size:15px;font-style:italic;color:var(--soft)}
+input[type=text],textarea{width:100%;font:16px var(--body);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:3px;padding:10px 12px;min-height:46px}
+textarea{resize:vertical;min-height:68px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.choice input{position:absolute;opacity:0}
+.choice span{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:3px;border:1px solid var(--line);background:#fff;font-size:15px;cursor:pointer;text-align:center;padding:4px 8px}
+.choice input:checked+span{background:var(--rose);border-color:var(--rose);color:#fff}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:4px}
+legend{font-size:15px;font-style:italic;color:var(--soft);padding:0;margin-bottom:6px}
+.msg{white-space:pre-wrap;background:var(--rosebg);padding:14px;font:14px/1.55 var(--body);margin:0}
+.done .row{display:flex;gap:8px;flex-wrap:wrap}
+.done .row .btn{flex:1 1 140px;white-space:nowrap;padding:0 14px}
+.small{font-size:13px;color:var(--soft)}
+.thx{text-align:center;justify-items:center;padding:8px 0}.thx h3{font:400 34px/1.1 var(--disp);font-style:italic;margin:0}
+.btn:disabled{opacity:.6;cursor:progress}
+[hidden]{display:none!important}
+.hint{width:24px;height:24px;flex:none;opacity:.55;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+@media(max-height:720px){.cover{gap:6px}.photo{width:172px;margin:8px 0 4px}.cover h1{font-size:42px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="card">
+<svg class="corner tl" viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><path d="M4 54V14c0-6 4-10 10-10h40"/><path d="M10 40c0-16 8-28 26-30M18 12c-4 6-2 12 4 12s6-8 0-10"/><circle cx="10" cy="10" r="2" fill="currentColor"/></svg>
+<svg class="corner tr" viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><path d="M4 54V14c0-6 4-10 10-10h40"/><path d="M10 40c0-16 8-28 26-30M18 12c-4 6-2 12 4 12s6-8 0-10"/><circle cx="10" cy="10" r="2" fill="currentColor"/></svg>
+<svg class="corner bl" viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><path d="M4 54V14c0-6 4-10 10-10h40"/><path d="M10 40c0-16 8-28 26-30M18 12c-4 6-2 12 4 12s6-8 0-10"/><circle cx="10" cy="10" r="2" fill="currentColor"/></svg>
+<svg class="corner br" viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><path d="M4 54V14c0-6 4-10 10-10h40"/><path d="M10 40c0-16 8-28 26-30M18 12c-4 6-2 12 4 12s6-8 0-10"/><circle cx="10" cy="10" r="2" fill="currentColor"/></svg>
+<main class="deck" id="deck">
+
+  <section class="pg cover" aria-label="Cover">
+    <p class="intro" data-k="intro"></p>
+    <p class="occ" data-k="occasion"></p>
+    <p class="dau" data-k="daughter"></p>
+    <div class="photo" id="photo">
+      <img id="pimg" alt="Photo of the celebrant" hidden>
+      <label class="ph" id="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Tap to add a photo<input id="pin" type="file" accept="image/*" hidden></label>
+    </div>
+    <h1 data-k="name"></h1>
+    <svg class="leaf" viewBox="0 0 130 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M4 10h122"/><path d="M65 10c-6-7-14-8-20-5 5 5 12 6 20 5zm0 0c6-7 14-8 20-5-5 5-12 6-20 5z" fill="currentColor" fill-opacity=".2"/></svg>
+    <p class="date" data-k="dateText"></p>
+    <button class="btn" data-go="1" type="button">Open invitation</button>
+      <svg class="hint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </section>
+
+  <section class="pg inner" aria-label="Event details">
+    <h2>Celebrate with us</h2>
+    <p class="sub" data-k="dateText"></p>
+    <svg class="leaf" viewBox="0 0 130 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M4 10h122"/><path d="M65 10c-6-7-14-8-20-5 5 5 12 6 20 5zm0 0c6-7 14-8 20-5-5 5-12 6-20 5z" fill="currentColor" fill-opacity=".2"/></svg>
+    <div class="events" id="events"></div>
+    <p class="note" data-k="note"></p>
+    <p class="host">With love, <span data-k="parents"></span></p>
+    <button class="btn" data-go="1" type="button">Kindly respond</button>
+  </section>
+
+  <section class="pg inner" aria-label="RSVP">
+    <h2>Kindly respond</h2>
+    <p class="sub">We would be grateful for your reply by <span data-k="rsvpBy"></span></p>
+    <svg class="leaf" viewBox="0 0 130 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M4 10h122"/><path d="M65 10c-6-7-14-8-20-5 5 5 12 6 20 5zm0 0c6-7 14-8 20-5-5 5-12 6-20 5z" fill="currentColor" fill-opacity=".2"/></svg>
+    <form id="rsvp" novalidate>
+      <label class="f">Name<input type="text" name="name" id="rname" autocomplete="name" required></label>
+      <fieldset><legend>Will you attend?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="going" value="yes" checked><span>Joyfully accepts</span></label>
+          <label class="choice"><input type="radio" name="going" value="no"><span>Regretfully declines</span></label>
+        </div>
+      </fieldset>
+      <label class="f">A blessing for the little one (optional)<textarea name="note" rows="2"></textarea></label>
+      <p class="small" id="err" role="alert"></p>
+      <button class="btn" type="submit">Prepare my reply</button>
+    </form>
+    <div class="done thx" id="thanks" hidden role="status"><h3>Thank you</h3><p id="thxMsg"></p><button class="btn ghost" id="again" type="button">Change my reply</button></div>
+      <div class="done" id="done" hidden>
+      <p class="small" id="fallNote" hidden>We couldn't send your reply automatically. Please send it this way instead.</p>
+        <p><b>Almost done.</b> Send this reply to the family to confirm. <span class="small" id="contact"></span></p>
+      <pre class="msg" id="msg"></pre>
+      <div class="row"><a class="btn" id="sendA" target="_blank" rel="noopener">Send reply</a><button class="btn ghost" id="copyB" type="button">Copy message</button></div>
+      <button class="btn ghost" id="editB" type="button">Edit my reply</button>
+    </div>
+  </section>
+
+</main>
+</div>
+<script>
+{
+const C = CONFIG;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+for (const el of document.querySelectorAll("[data-k]")) el.textContent = C[el.dataset.k] ?? "";
+
+const pinIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+const carIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>';
+$("events").innerHTML = C.events.map(e => {
+  const q = encodeURIComponent(e.map || (e.place + ", " + e.address));
+  return `<article class="ev"><p class="ev-t">${esc(e.title)}</p><p class="ev-time">${esc(e.time)}</p><p class="ev-place">${esc(e.place)}</p><p class="ev-addr">${esc(e.address)}</p>
+  <div class="ev-btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">${pinIcon}Google Maps</a><a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&destination=${q}" target="_blank" rel="noopener">${carIcon}Directions</a></div></article>`;
+}).join("");
+
+const setPhoto = src => { $("pimg").src = src; $("pimg").hidden = false; $("ph").hidden = true; };
+if (C.photo) setPhoto(C.photo);
+$("pin").addEventListener("change", e => { const f = e.target.files[0]; if (f) setPhoto(URL.createObjectURL(f)); });
+
+const deck = $("deck");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+for (const b of document.querySelectorAll("[data-go]")) b.addEventListener("click", () => {
+  const n = b.closest(".pg").nextElementSibling;
+  if (n) deck.scrollTo({ top: n.offsetTop, behavior: reduce ? "auto" : "smooth" });
+});
+
+const form = $("rsvp");
+const submitBtn = form.querySelector("[type=submit]"), submitLabel = submitBtn.textContent;
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const d = new FormData(form), name = (d.get("name") || "").trim(), note = (d.get("note") || "").trim();
+  if (!name) { $("err").textContent = "Please enter your name."; $("rname").focus(); return; }
+  $("err").textContent = "";
+  const yes = d.get("going") === "yes";
+  const r = C.rsvp, g = r.googleForm || {};
+  $("fallNote").hidden = true;
+
+  // Send straight to your Google Form (no page opens for the guest)
+  const formId = (String(g.id || "").match(/\/d\/e\/([\w-]+)/) || [, String(g.id || "").trim()])[1];
+  if (r.method === "googleform" && formId) {
+    submitBtn.disabled = true; submitBtn.textContent = "Sending…";
+    try {
+      const body = new URLSearchParams();
+      body.append(g.name, name);
+      body.append(g.attending, yes ? g.yes : g.no);
+      if (g.message && note) body.append(g.message, note);
+      await fetch(`https://docs.google.com/forms/d/e/${encodeURIComponent(formId)}/formResponse`, { method: "POST", mode: "no-cors", body });
+      $("thxMsg").textContent = yes ? "Your RSVP has been sent. We can't wait to celebrate with you!" : "Your reply has been sent. You'll be missed!";
+      form.hidden = true; $("thanks").hidden = false;
+      return;
+    } catch {
+      $("fallNote").hidden = false;
+    } finally {
+      submitBtn.disabled = false; submitBtn.textContent = submitLabel;
+    }
+  }
+
+  // Otherwise (or if sending failed): prepare a message for the guest to send
+  const lines = [`RSVP for ${C.name}'s ${C.occasion}`, `Name: ${name}`, `Attending: ${yes ? "Yes" : "No, sorry"}`];
+  if (note) lines.push(`Message: ${note}`);
+  const msg = lines.join("\n"), t = encodeURIComponent(msg);
+  const method = r.method === "googleform" ? (r.phone ? "whatsapp" : "email") : r.method;
+  const links = {
+    whatsapp: [`https://wa.me/${r.phone.replace(/\D/g, "")}?text=${t}`, "Send on WhatsApp", r.phone],
+    sms: [`sms:${r.phone.replace(/[^\d+]/g, "")}?&body=${t}`, "Send by text", r.phone],
+    email: [`mailto:${r.email}?subject=${encodeURIComponent("RSVP – " + C.name)}&body=${t}`, "Send by email", r.email],
+    form: [r.formUrl, "Open RSVP form", ""]
+  }[method] || [];
+  $("sendA").href = links[0] || "#"; $("sendA").textContent = links[1] || "Send reply";
+  $("contact").textContent = links[2] ? `(${links[2]})` : "";
+  $("msg").textContent = msg;
+  form.hidden = true; $("done").hidden = false;
+});
+$("again").addEventListener("click", () => { $("thanks").hidden = true; form.hidden = false; });
+$("editB").addEventListener("click", () => { $("done").hidden = true; form.hidden = false; });
+$("copyB").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("msg").textContent); $("copyB").textContent = "Copied"; }
+  catch { $("copyB").textContent = "Select and copy above"; }
+  setTimeout(() => $("copyB").textContent = "Copy message", 2200);
+});
+}
+</script>
+</body>
+</html>
