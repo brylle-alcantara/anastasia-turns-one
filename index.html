@@ -102,6 +102,24 @@ legend{font-size:15px;font-style:italic;color:var(--soft);padding:0;margin-botto
 .hint{width:24px;height:24px;flex:none;opacity:.55;animation:bob 2.2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(5px)}}
 @media(max-height:720px){.cover{gap:6px}.photo{width:172px;margin:8px 0 4px}.cover h1{font-size:42px}}
+/* envelope opening page */
+.gate{position:absolute;inset:0;z-index:3;background:var(--rosebg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:30px;text-align:center;transition:opacity .6s ease,transform .6s ease,visibility 0s .6s}
+.gate.gone{opacity:0;transform:scale(1.05);visibility:hidden}
+.g-top{font-family:var(--disp);font-style:italic;font-size:24px;color:var(--rose)}
+.g-sub{font-style:italic;font-size:15px;color:var(--soft);margin-top:4px}
+.env{position:relative;width:min(78vw,300px);aspect-ratio:3/2;margin-top:min(40vw,120px);perspective:900px;filter:drop-shadow(0 14px 18px rgba(90,40,50,.22))}
+.env-back{position:absolute;inset:0;background:#dcb8b0;border-radius:3px}
+.letter{position:absolute;left:7%;right:7%;top:8%;height:84%;z-index:2;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 10px;transition:transform .7s cubic-bezier(.3,.7,.3,1) .5s}
+.l-occ{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.l-name{font-family:var(--disp);font-style:italic;font-size:28px;line-height:1.1;color:var(--ink)}
+.letter .leaf{width:90px;height:14px}
+.env-front{position:absolute;inset:0;z-index:3;width:100%;height:100%;display:block}
+.flap{position:absolute;left:0;right:0;top:0;height:60%;z-index:4;transform-origin:top;transition:transform .6s ease-in-out,z-index 0s .3s}
+.flap svg{display:block;width:100%;height:100%}
+.seal{position:absolute;left:50%;bottom:0;width:46px;height:46px;margin:0 0 -23px -23px;border-radius:50%;background:var(--rose);color:var(--paper);display:grid;place-items:center;font:italic 22px var(--disp);box-shadow:0 0 0 3px rgba(138,63,84,.35),0 2px 4px rgba(0,0,0,.25);transition:opacity .25s,transform .25s}
+.gate.open .seal{opacity:0;transform:scale(.6)}
+.gate.open .flap{transform:rotateX(180deg);z-index:1}
+.gate.open .letter{transform:translateY(-62%)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -111,6 +129,16 @@ legend{font-size:15px;font-style:italic;color:var(--soft);padding:0;margin-botto
 <svg class="corner tr" viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><path d="M4 54V14c0-6 4-10 10-10h40"/><path d="M10 40c0-16 8-28 26-30M18 12c-4 6-2 12 4 12s6-8 0-10"/><circle cx="10" cy="10" r="2" fill="currentColor"/></svg>
 <svg class="corner bl" viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><path d="M4 54V14c0-6 4-10 10-10h40"/><path d="M10 40c0-16 8-28 26-30M18 12c-4 6-2 12 4 12s6-8 0-10"/><circle cx="10" cy="10" r="2" fill="currentColor"/></svg>
 <svg class="corner br" viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><path d="M4 54V14c0-6 4-10 10-10h40"/><path d="M10 40c0-16 8-28 26-30M18 12c-4 6-2 12 4 12s6-8 0-10"/><circle cx="10" cy="10" r="2" fill="currentColor"/></svg>
+<div class="gate" id="gate">
+  <div><p class="g-top">You are cordially invited</p><p class="g-sub">a special letter awaits you</p></div>
+  <div class="env" aria-hidden="true">
+    <div class="env-back"></div>
+    <div class="letter"><p class="l-occ" data-k="occasion"></p><p class="l-name" data-k="name"></p><svg class="leaf" viewBox="0 0 130 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M4 10h122"/><path d="M65 10c-6-7-14-8-20-5 5 5 12 6 20 5zm0 0c6-7 14-8 20-5-5 5-12 6-20 5z" fill="currentColor" fill-opacity=".2"/></svg></div>
+    <svg class="env-front" viewBox="0 0 300 200" preserveAspectRatio="none"><path d="M0 0L150 112L0 200Z" fill="#ecd5ce" stroke="#d9bcb6"/><path d="M300 0L150 112L300 200Z" fill="#ecd5ce" stroke="#d9bcb6"/><path d="M0 200L150 98L300 200Z" fill="#f3e3de" stroke="#d9bcb6"/></svg>
+    <div class="flap"><svg viewBox="0 0 300 120" preserveAspectRatio="none"><path d="M0 0H300L150 120Z" fill="#f6e8e4" stroke="#d9bcb6"/></svg><span class="seal" id="seal"></span></div>
+  </div>
+  <button class="btn" id="openB" type="button">Open invitation</button>
+</div>
 <main class="deck" id="deck">
 
   <section class="pg cover" aria-label="Cover">
@@ -124,8 +152,7 @@ legend{font-size:15px;font-style:italic;color:var(--soft);padding:0;margin-botto
     <h1 data-k="name"></h1>
     <svg class="leaf" viewBox="0 0 130 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M4 10h122"/><path d="M65 10c-6-7-14-8-20-5 5 5 12 6 20 5zm0 0c6-7 14-8 20-5-5 5-12 6-20 5z" fill="currentColor" fill-opacity=".2"/></svg>
     <p class="date" data-k="dateText"></p>
-    <button class="btn" data-go="1" type="button">Open invitation</button>
-      <svg class="hint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    <svg class="hint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
   </section>
 
   <section class="pg inner" aria-label="Event details">
@@ -190,6 +217,20 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 for (const b of document.querySelectorAll("[data-go]")) b.addEventListener("click", () => {
   const n = b.closest(".pg").nextElementSibling;
   if (n) deck.scrollTo({ top: n.offsetTop, behavior: reduce ? "auto" : "smooth" });
+});
+
+// Envelope: the invitation stays locked until it is opened
+const gate = $("gate");
+$("seal").textContent = (C.name || "").trim().charAt(0);
+deck.inert = true;
+$("openB").addEventListener("click", () => {
+  $("openB").disabled = true;
+  gate.classList.add("open");
+  setTimeout(() => {
+    gate.classList.add("gone");
+    deck.inert = false; deck.scrollTop = 0; deck.focus({ preventScroll: true });
+    setTimeout(() => gate.remove(), 700);
+  }, reduce ? 0 : 1700);
 });
 
 const form = $("rsvp");
