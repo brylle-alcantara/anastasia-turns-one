@@ -165,7 +165,7 @@ legend{font-size:15px;font-style:italic;color:var(--soft);padding:0;margin-botto
     <button class="btn" data-go="1" type="button">Kindly respond</button>
   </section>
 
-  <section class="pg inner" aria-label="RSVP">
+  <section class="pg inner" id="rsvpPg" aria-label="RSVP" hidden>
     <h2>Kindly respond</h2>
     <p class="sub">We would be grateful for your reply by <span data-k="rsvpBy"></span></p>
     <svg class="leaf" viewBox="0 0 130 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M4 10h122"/><path d="M65 10c-6-7-14-8-20-5 5 5 12 6 20 5zm0 0c6-7 14-8 20-5-5 5-12 6-20 5z" fill="currentColor" fill-opacity=".2"/></svg>
@@ -216,6 +216,7 @@ const deck = $("deck");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 for (const b of document.querySelectorAll("[data-go]")) b.addEventListener("click", () => {
   const n = b.closest(".pg").nextElementSibling;
+  if (n) n.hidden = false; // the RSVP page appears only after "Kindly respond"
   if (n) deck.scrollTo({ top: n.offsetTop, behavior: reduce ? "auto" : "smooth" });
 });
 
