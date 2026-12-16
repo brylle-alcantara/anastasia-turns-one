@@ -116,15 +116,18 @@ legend{font-size:15px;font-style:italic;color:var(--soft);padding:0;margin-botto
 .env-front{position:absolute;inset:0;z-index:3;width:100%;height:100%;display:block}
 .flap{position:absolute;left:0;right:0;top:0;height:60%;z-index:4;transform-origin:top;transition:transform .6s ease-in-out,z-index 0s .3s}
 .flap svg{display:block;width:100%;height:100%}
-.seal{position:absolute;left:50%;bottom:0;width:46px;height:46px;margin:0 0 -23px -23px;border-radius:50%;background:var(--rose);color:var(--paper);display:grid;place-items:center;font:italic 22px var(--disp);box-shadow:0 0 0 3px rgba(138,63,84,.35),0 2px 4px rgba(0,0,0,.25);transition:opacity .25s,transform .25s}
+.seal{position:absolute;left:50%;bottom:0;width:60px;height:60px;margin:0 0 -30px -30px;filter:drop-shadow(0 2px 3px rgba(90,40,50,.35));transition:opacity .25s,transform .25s}.seal svg{display:block;width:100%;height:100%}
 .gate.open .seal{opacity:0;transform:scale(.6)}
 .gate.open .flap{transform:rotateX(180deg);z-index:1}
 .gate.open .letter{transform:translateY(-62%)}
+.gate,.cover,.inner{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cg fill='none' stroke='%238a3f54' stroke-opacity='.12' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(20 18) rotate(-16)'%3E%3Cpath d='M12 25C6 21.5 2.5 16 3.3 11.5 4 8 7.5 7.2 12 8.3c4.5-1.1 8-.3 8.7 3.2.8 4.5-2.7 10-8.7 13.5z'/%3E%3Cpath d='M7 8.6c1.6-2.2 3.6-2.4 5-.3 1.4-2.1 3.4-1.9 5 .3M12 8V3.6c0-1.1.7-2.1 1.9-2.5'/%3E%3Ccircle cx='8.8' cy='13.2' r='.8' fill='%238a3f54' fill-opacity='.14' stroke='none'/%3E%3Ccircle cx='15.2' cy='13.2' r='.8' fill='%238a3f54' fill-opacity='.14' stroke='none'/%3E%3Ccircle cx='12' cy='16.8' r='.8' fill='%238a3f54' fill-opacity='.14' stroke='none'/%3E%3Ccircle cx='12' cy='12.4' r='.8' fill='%238a3f54' fill-opacity='.14' stroke='none'/%3E%3C/g%3E%3Cg transform='translate(98 88) rotate(14)'%3E%3Cpath d='M12 25C6 21.5 2.5 16 3.3 11.5 4 8 7.5 7.2 12 8.3c4.5-1.1 8-.3 8.7 3.2.8 4.5-2.7 10-8.7 13.5z'/%3E%3Cpath d='M7 8.6c1.6-2.2 3.6-2.4 5-.3 1.4-2.1 3.4-1.9 5 .3M12 8V3.6c0-1.1.7-2.1 1.9-2.5'/%3E%3Ccircle cx='8.8' cy='13.2' r='.8' fill='%238a3f54' fill-opacity='.14' stroke='none'/%3E%3Ccircle cx='15.2' cy='13.2' r='.8' fill='%238a3f54' fill-opacity='.14' stroke='none'/%3E%3Ccircle cx='12' cy='16.8' r='.8' fill='%238a3f54' fill-opacity='.14' stroke='none'/%3E%3Ccircle cx='12' cy='12.4' r='.8' fill='%238a3f54' fill-opacity='.14' stroke='none'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.berry-ic{width:18px;height:20px;color:var(--rose);justify-self:center;margin-bottom:2px;opacity:.85}.berry-ic.lg{width:26px;height:28px;margin-bottom:6px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <div class="card">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="berryLine" viewBox="0 0 24 26"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 25C6 21.5 2.5 16 3.3 11.5 4 8 7.5 7.2 12 8.3c4.5-1.1 8-.3 8.7 3.2.8 4.5-2.7 10-8.7 13.5z"/><path d="M7 8.6c1.6-2.2 3.6-2.4 5-.3 1.4-2.1 3.4-1.9 5 .3M12 8V3.6c0-1.1.7-2.1 1.9-2.5"/></g><g fill="currentColor"><circle cx="8.6" cy="13" r=".75"/><circle cx="12" cy="12.4" r=".75"/><circle cx="15.4" cy="13" r=".75"/><circle cx="10.2" cy="16.6" r=".75"/><circle cx="13.8" cy="16.6" r=".75"/><circle cx="12" cy="20.3" r=".75"/></g></symbol></svg>
 <svg class="corner tl" viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><path d="M4 54V14c0-6 4-10 10-10h40"/><path d="M10 40c0-16 8-28 26-30M18 12c-4 6-2 12 4 12s6-8 0-10"/><circle cx="10" cy="10" r="2" fill="currentColor"/></svg>
 <svg class="corner tr" viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><path d="M4 54V14c0-6 4-10 10-10h40"/><path d="M10 40c0-16 8-28 26-30M18 12c-4 6-2 12 4 12s6-8 0-10"/><circle cx="10" cy="10" r="2" fill="currentColor"/></svg>
 <svg class="corner bl" viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><path d="M4 54V14c0-6 4-10 10-10h40"/><path d="M10 40c0-16 8-28 26-30M18 12c-4 6-2 12 4 12s6-8 0-10"/><circle cx="10" cy="10" r="2" fill="currentColor"/></svg>
@@ -133,9 +136,9 @@ legend{font-size:15px;font-style:italic;color:var(--soft);padding:0;margin-botto
   <div><p class="g-top">You are cordially invited</p><p class="g-sub">a special letter awaits you</p></div>
   <div class="env" aria-hidden="true">
     <div class="env-back"></div>
-    <div class="letter"><p class="l-occ" data-k="occasion"></p><p class="l-name" data-k="name"></p><svg class="leaf" viewBox="0 0 130 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M4 10h122"/><path d="M65 10c-6-7-14-8-20-5 5 5 12 6 20 5zm0 0c6-7 14-8 20-5-5 5-12 6-20 5z" fill="currentColor" fill-opacity=".2"/></svg></div>
+    <div class="letter"><p class="l-occ" data-k="occasion"></p><p class="l-name" data-k="name"></p><svg class="leaf" viewBox="0 0 130 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M4 10h48M78 10h48"/><path d="M52 10c-5-5-11-6-16-4 4 4 10 5 16 4zM78 10c5-5 11-6 16-4-4 4-10 5-16 4z" fill="currentColor" fill-opacity=".2"/><use href="#berryLine" x="57" y="0" width="16" height="18" style="color:var(--rose)"/></svg></div>
     <svg class="env-front" viewBox="0 0 300 200" preserveAspectRatio="none"><path d="M0 0L150 112L0 200Z" fill="#ecd5ce" stroke="#d9bcb6"/><path d="M300 0L150 112L300 200Z" fill="#ecd5ce" stroke="#d9bcb6"/><path d="M0 200L150 98L300 200Z" fill="#f3e3de" stroke="#d9bcb6"/></svg>
-    <div class="flap"><svg viewBox="0 0 300 120" preserveAspectRatio="none"><path d="M0 0H300L150 120Z" fill="#f6e8e4" stroke="#d9bcb6"/></svg><span class="seal" id="seal"></span></div>
+    <div class="flap"><svg viewBox="0 0 300 120" preserveAspectRatio="none"><path d="M0 0H300L150 120Z" fill="#f6e8e4" stroke="#d9bcb6"/></svg><span class="seal"><svg viewBox="0 0 60 60"><path d="M55.14 25.18Q57 30 55.14 34.82Q53.28 39.64 51.33 44.51Q49.37 49.37 44.59 51.51Q39.8 53.65 34.9 55.13Q30 56.6 25.22 54.85Q20.43 53.1 15.46 51.31Q10.48 49.52 8.51 44.62Q6.53 39.72 4.77 34.86Q3 30 4.67 25.1Q6.35 20.2 8.84 15.77Q11.33 11.33 15.88 9.12Q20.43 6.9 25.22 4.75Q30 2.6 34.9 4.47Q39.8 6.35 44.16 8.91Q48.53 11.47 50.9 15.92Q53.28 20.36 55.14 25.18Z" fill="#8a3f54"/><circle cx="30" cy="30" r="19.5" fill="none" stroke="#6c2c3f" stroke-width="1.3"/><circle cx="30" cy="30" r="17.6" fill="none" stroke="#f6e8e4" stroke-opacity=".35" stroke-width=".8"/><use href="#berryLine" x="17.5" y="15.5" width="25" height="27" style="color:#f6e8e4"/><path d="M13 21a19 19 0 0 1 9-9" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2" stroke-linecap="round"/></svg></span></div>
   </div>
   <button class="btn" id="openB" type="button">Open invitation</button>
 </div>
@@ -150,7 +153,7 @@ legend{font-size:15px;font-style:italic;color:var(--soft);padding:0;margin-botto
       <label class="ph" id="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Tap to add a photo<input id="pin" type="file" accept="image/*" hidden></label>
     </div>
     <h1 data-k="name"></h1>
-    <svg class="leaf" viewBox="0 0 130 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M4 10h122"/><path d="M65 10c-6-7-14-8-20-5 5 5 12 6 20 5zm0 0c6-7 14-8 20-5-5 5-12 6-20 5z" fill="currentColor" fill-opacity=".2"/></svg>
+    <svg class="leaf" viewBox="0 0 130 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M4 10h48M78 10h48"/><path d="M52 10c-5-5-11-6-16-4 4 4 10 5 16 4zM78 10c5-5 11-6 16-4-4 4-10 5-16 4z" fill="currentColor" fill-opacity=".2"/><use href="#berryLine" x="57" y="0" width="16" height="18" style="color:var(--rose)"/></svg>
     <p class="date" data-k="dateText"></p>
     <svg class="hint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
   </section>
@@ -158,7 +161,7 @@ legend{font-size:15px;font-style:italic;color:var(--soft);padding:0;margin-botto
   <section class="pg inner" aria-label="Event details">
     <h2>Celebrate with us</h2>
     <p class="sub" data-k="dateText"></p>
-    <svg class="leaf" viewBox="0 0 130 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M4 10h122"/><path d="M65 10c-6-7-14-8-20-5 5 5 12 6 20 5zm0 0c6-7 14-8 20-5-5 5-12 6-20 5z" fill="currentColor" fill-opacity=".2"/></svg>
+    <svg class="leaf" viewBox="0 0 130 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M4 10h48M78 10h48"/><path d="M52 10c-5-5-11-6-16-4 4 4 10 5 16 4zM78 10c5-5 11-6 16-4-4 4-10 5-16 4z" fill="currentColor" fill-opacity=".2"/><use href="#berryLine" x="57" y="0" width="16" height="18" style="color:var(--rose)"/></svg>
     <div class="events" id="events"></div>
     <p class="note" data-k="note"></p>
     <p class="host">With love, <span data-k="parents"></span></p>
@@ -168,7 +171,7 @@ legend{font-size:15px;font-style:italic;color:var(--soft);padding:0;margin-botto
   <section class="pg inner" id="rsvpPg" aria-label="RSVP" hidden>
     <h2>Kindly respond</h2>
     <p class="sub">We would be grateful for your reply by <span data-k="rsvpBy"></span></p>
-    <svg class="leaf" viewBox="0 0 130 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M4 10h122"/><path d="M65 10c-6-7-14-8-20-5 5 5 12 6 20 5zm0 0c6-7 14-8 20-5-5 5-12 6-20 5z" fill="currentColor" fill-opacity=".2"/></svg>
+    <svg class="leaf" viewBox="0 0 130 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M4 10h48M78 10h48"/><path d="M52 10c-5-5-11-6-16-4 4 4 10 5 16 4zM78 10c5-5 11-6 16-4-4 4-10 5-16 4z" fill="currentColor" fill-opacity=".2"/><use href="#berryLine" x="57" y="0" width="16" height="18" style="color:var(--rose)"/></svg>
     <form id="rsvp" novalidate>
       <label class="f">Name<input type="text" name="name" id="rname" autocomplete="name" required></label>
       <fieldset><legend>Will you attend?</legend>
@@ -181,7 +184,7 @@ legend{font-size:15px;font-style:italic;color:var(--soft);padding:0;margin-botto
       <p class="small" id="err" role="alert"></p>
       <button class="btn" type="submit">Prepare my reply</button>
     </form>
-    <div class="done thx" id="thanks" hidden role="status"><h3>Thank you</h3><p id="thxMsg"></p><button class="btn ghost" id="again" type="button">Change my reply</button></div>
+    <div class="done thx" id="thanks" hidden role="status"><svg class="berry-ic lg" aria-hidden="true"><use href="#berryLine"/></svg><h3>Thank you</h3><p id="thxMsg"></p><button class="btn ghost" id="again" type="button">Change my reply</button></div>
       <div class="done" id="done" hidden>
       <p class="small" id="fallNote" hidden>We couldn't send your reply automatically. Please send it this way instead.</p>
         <p><b>Almost done.</b> Send this reply to the family to confirm. <span class="small" id="contact"></span></p>
@@ -204,7 +207,7 @@ const pinIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 const carIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>';
 $("events").innerHTML = C.events.map(e => {
   const q = encodeURIComponent(e.map || (e.place + ", " + e.address));
-  return `<article class="ev"><p class="ev-t">${esc(e.title)}</p><p class="ev-time">${esc(e.time)}</p><p class="ev-place">${esc(e.place)}</p><p class="ev-addr">${esc(e.address)}</p>
+  return `<article class="ev"><svg class="berry-ic" aria-hidden="true"><use href="#berryLine"/></svg><p class="ev-t">${esc(e.title)}</p><p class="ev-time">${esc(e.time)}</p><p class="ev-place">${esc(e.place)}</p><p class="ev-addr">${esc(e.address)}</p>
   <div class="ev-btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">${pinIcon}Google Maps</a><a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&destination=${q}" target="_blank" rel="noopener">${carIcon}Directions</a></div></article>`;
 }).join("");
 
@@ -222,7 +225,7 @@ for (const b of document.querySelectorAll("[data-go]")) b.addEventListener("clic
 
 // Envelope: the invitation stays locked until it is opened
 const gate = $("gate");
-$("seal").textContent = (C.name || "").trim().charAt(0);
+
 deck.inert = true;
 $("openB").addEventListener("click", () => {
   $("openB").disabled = true;
