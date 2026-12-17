@@ -39,7 +39,7 @@ const CONFIG = {
 };
 </script>
 <style>
-:root{color-scheme:light;--paper:#fcf7f4;--rosebg:#f1e0db;--ink:#35262a;--soft:#6a5459;--rose:#8a3f54;--sage:#5f7259;--line:#d9bcb6;--outer:#e8d3cd;--dot:#8a3f54;--disp:"Playfair Display",Georgia,serif;--body:Lora,Georgia,serif}
+:root{color-scheme:light;--paper:#fcf7f4;--rosebg:#f1e0db;--ink:#35262a;--soft:#574047;--rose:#8a3f54;--sage:#5f7259;--line:#d9bcb6;--outer:#e8d3cd;--dot:#8a3f54;--berry:#c8475b;--calyx:#5f8a45;--disp:"Playfair Display",Georgia,serif;--body:Lora,Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--outer);color:var(--ink);font:16px/1.55 var(--body);display:grid;place-items:center;overflow:hidden}
@@ -85,7 +85,7 @@ p{margin:0}
 form,.done{width:100%;display:grid;gap:12px;text-align:left}
 label.f{display:grid;gap:4px;font-size:15px;font-style:italic;color:var(--soft)}
 input[type=text],textarea{width:100%;font:16px var(--body);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:3px;padding:10px 12px;min-height:46px}
-textarea{resize:vertical;min-height:68px}
+textarea{resize:vertical;min-height:120px;line-height:1.5}
 .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .choice input{position:absolute;opacity:0}
 .choice span{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:3px;border:1px solid var(--line);background:#fff;font-size:15px;cursor:pointer;text-align:center;padding:4px 8px}
@@ -120,14 +120,15 @@ legend{font-size:15px;font-style:italic;color:var(--soft);padding:0;margin-botto
 .gate.open .seal{opacity:0;transform:scale(.6)}
 .gate.open .flap{transform:rotateX(180deg);z-index:1}
 .gate.open .letter{transform:translateY(-62%)}
-.gate,.cover,.inner{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cg fill='none' stroke='%238a3f54' stroke-opacity='.12' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(20 18) rotate(-16)'%3E%3Cpath d='M12 25C6 21.5 2.5 16 3.3 11.5 4 8 7.5 7.2 12 8.3c4.5-1.1 8-.3 8.7 3.2.8 4.5-2.7 10-8.7 13.5z'/%3E%3Cpath d='M7 8.6c1.6-2.2 3.6-2.4 5-.3 1.4-2.1 3.4-1.9 5 .3M12 8V3.6c0-1.1.7-2.1 1.9-2.5'/%3E%3Ccircle cx='8.8' cy='13.2' r='.8' fill='%238a3f54' fill-opacity='.14' stroke='none'/%3E%3Ccircle cx='15.2' cy='13.2' r='.8' fill='%238a3f54' fill-opacity='.14' stroke='none'/%3E%3Ccircle cx='12' cy='16.8' r='.8' fill='%238a3f54' fill-opacity='.14' stroke='none'/%3E%3Ccircle cx='12' cy='12.4' r='.8' fill='%238a3f54' fill-opacity='.14' stroke='none'/%3E%3C/g%3E%3Cg transform='translate(98 88) rotate(14)'%3E%3Cpath d='M12 25C6 21.5 2.5 16 3.3 11.5 4 8 7.5 7.2 12 8.3c4.5-1.1 8-.3 8.7 3.2.8 4.5-2.7 10-8.7 13.5z'/%3E%3Cpath d='M7 8.6c1.6-2.2 3.6-2.4 5-.3 1.4-2.1 3.4-1.9 5 .3M12 8V3.6c0-1.1.7-2.1 1.9-2.5'/%3E%3Ccircle cx='8.8' cy='13.2' r='.8' fill='%238a3f54' fill-opacity='.14' stroke='none'/%3E%3Ccircle cx='15.2' cy='13.2' r='.8' fill='%238a3f54' fill-opacity='.14' stroke='none'/%3E%3Ccircle cx='12' cy='16.8' r='.8' fill='%238a3f54' fill-opacity='.14' stroke='none'/%3E%3Ccircle cx='12' cy='12.4' r='.8' fill='%238a3f54' fill-opacity='.14' stroke='none'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
-.berry-ic{width:18px;height:20px;color:var(--rose);justify-self:center;margin-bottom:2px;opacity:.85}.berry-ic.lg{width:26px;height:28px;margin-bottom:6px}
+.gate,.cover,.inner{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='130'%3E%3Cg fill='none' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(16 14) rotate(-16) scale(1)'%3E%3Cpath d='M12 25C6 21.5 2.5 16 3.3 11.5 4 8 7.5 7.2 12 8.3c4.5-1.1 8-.3 8.7 3.2.8 4.5-2.7 10-8.7 13.5z' fill='%23c8475b' fill-opacity='.07' stroke='%23c8475b' stroke-opacity='.3'/%3E%3Cpath d='M7 8.6c1.6-2.2 3.6-2.4 5-.3 1.4-2.1 3.4-1.9 5 .3M12 8V3.6c0-1.1.7-2.1 1.9-2.5' stroke='%235f8a45' stroke-opacity='.4'/%3E%3Cg fill='%23c8475b' fill-opacity='.32' stroke='none'%3E%3Ccircle cx='8.8' cy='13.2' r='.8'/%3E%3Ccircle cx='15.2' cy='13.2' r='.8'/%3E%3Ccircle cx='12' cy='12.4' r='.8'/%3E%3Ccircle cx='12' cy='16.8' r='.8'/%3E%3Ccircle cx='9.8' cy='19' r='.8'/%3E%3Ccircle cx='14.2' cy='19' r='.8'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(84 76) rotate(14) scale(1.1)'%3E%3Cpath d='M12 25C6 21.5 2.5 16 3.3 11.5 4 8 7.5 7.2 12 8.3c4.5-1.1 8-.3 8.7 3.2.8 4.5-2.7 10-8.7 13.5z' fill='%23c8475b' fill-opacity='.07' stroke='%23c8475b' stroke-opacity='.3'/%3E%3Cpath d='M7 8.6c1.6-2.2 3.6-2.4 5-.3 1.4-2.1 3.4-1.9 5 .3M12 8V3.6c0-1.1.7-2.1 1.9-2.5' stroke='%235f8a45' stroke-opacity='.4'/%3E%3Cg fill='%23c8475b' fill-opacity='.32' stroke='none'%3E%3Ccircle cx='8.8' cy='13.2' r='.8'/%3E%3Ccircle cx='15.2' cy='13.2' r='.8'/%3E%3Ccircle cx='12' cy='12.4' r='.8'/%3E%3Ccircle cx='12' cy='16.8' r='.8'/%3E%3Ccircle cx='9.8' cy='19' r='.8'/%3E%3Ccircle cx='14.2' cy='19' r='.8'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(92 8) rotate(24) scale(0.7)'%3E%3Cpath d='M12 25C6 21.5 2.5 16 3.3 11.5 4 8 7.5 7.2 12 8.3c4.5-1.1 8-.3 8.7 3.2.8 4.5-2.7 10-8.7 13.5z' fill='%23c8475b' fill-opacity='.07' stroke='%23c8475b' stroke-opacity='.3'/%3E%3Cpath d='M7 8.6c1.6-2.2 3.6-2.4 5-.3 1.4-2.1 3.4-1.9 5 .3M12 8V3.6c0-1.1.7-2.1 1.9-2.5' stroke='%235f8a45' stroke-opacity='.4'/%3E%3Cg fill='%23c8475b' fill-opacity='.32' stroke='none'%3E%3Ccircle cx='8.8' cy='13.2' r='.8'/%3E%3Ccircle cx='15.2' cy='13.2' r='.8'/%3E%3Ccircle cx='12' cy='12.4' r='.8'/%3E%3Ccircle cx='12' cy='16.8' r='.8'/%3E%3Ccircle cx='9.8' cy='19' r='.8'/%3E%3Ccircle cx='14.2' cy='19' r='.8'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(22 92) rotate(-8) scale(0.75)'%3E%3Cpath d='M12 25C6 21.5 2.5 16 3.3 11.5 4 8 7.5 7.2 12 8.3c4.5-1.1 8-.3 8.7 3.2.8 4.5-2.7 10-8.7 13.5z' fill='%23c8475b' fill-opacity='.07' stroke='%23c8475b' stroke-opacity='.3'/%3E%3Cpath d='M7 8.6c1.6-2.2 3.6-2.4 5-.3 1.4-2.1 3.4-1.9 5 .3M12 8V3.6c0-1.1.7-2.1 1.9-2.5' stroke='%235f8a45' stroke-opacity='.4'/%3E%3Cg fill='%23c8475b' fill-opacity='.32' stroke='none'%3E%3Ccircle cx='8.8' cy='13.2' r='.8'/%3E%3Ccircle cx='15.2' cy='13.2' r='.8'/%3E%3Ccircle cx='12' cy='12.4' r='.8'/%3E%3Ccircle cx='12' cy='16.8' r='.8'/%3E%3Ccircle cx='9.8' cy='19' r='.8'/%3E%3Ccircle cx='14.2' cy='19' r='.8'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.berry-ic{width:22px;height:24px;color:var(--berry);--calyx-on:var(--calyx);justify-self:center;margin-bottom:2px}.berry-ic.lg{width:32px;height:35px;margin-bottom:6px}
+.gate,.cover,.ev{--halo:var(--rosebg)}.inner{--halo:var(--paper)}.g-top,.g-sub,.intro,.occ,.dau,.cover h1,.date,.inner h2,.sub,.note,.host,label.f,legend,.small,.ev p,.thx h3,.thx p{text-shadow:0 0 2px var(--halo),0 0 6px var(--halo),0 0 12px var(--halo),0 0 18px var(--halo)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <div class="card">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="berryLine" viewBox="0 0 24 26"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 25C6 21.5 2.5 16 3.3 11.5 4 8 7.5 7.2 12 8.3c4.5-1.1 8-.3 8.7 3.2.8 4.5-2.7 10-8.7 13.5z"/><path d="M7 8.6c1.6-2.2 3.6-2.4 5-.3 1.4-2.1 3.4-1.9 5 .3M12 8V3.6c0-1.1.7-2.1 1.9-2.5"/></g><g fill="currentColor"><circle cx="8.6" cy="13" r=".75"/><circle cx="12" cy="12.4" r=".75"/><circle cx="15.4" cy="13" r=".75"/><circle cx="10.2" cy="16.6" r=".75"/><circle cx="13.8" cy="16.6" r=".75"/><circle cx="12" cy="20.3" r=".75"/></g></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="berryLine" viewBox="0 0 24 26"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 25C6 21.5 2.5 16 3.3 11.5 4 8 7.5 7.2 12 8.3c4.5-1.1 8-.3 8.7 3.2.8 4.5-2.7 10-8.7 13.5z"/><path d="M7 8.6c1.6-2.2 3.6-2.4 5-.3 1.4-2.1 3.4-1.9 5 .3M12 8V3.6c0-1.1.7-2.1 1.9-2.5" style="stroke:var(--calyx-on,currentColor)"/></g><g fill="currentColor"><circle cx="8.6" cy="13" r=".75"/><circle cx="12" cy="12.4" r=".75"/><circle cx="15.4" cy="13" r=".75"/><circle cx="10.2" cy="16.6" r=".75"/><circle cx="13.8" cy="16.6" r=".75"/><circle cx="12" cy="20.3" r=".75"/></g></symbol></svg>
 <svg class="corner tl" viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><path d="M4 54V14c0-6 4-10 10-10h40"/><path d="M10 40c0-16 8-28 26-30M18 12c-4 6-2 12 4 12s6-8 0-10"/><circle cx="10" cy="10" r="2" fill="currentColor"/></svg>
 <svg class="corner tr" viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><path d="M4 54V14c0-6 4-10 10-10h40"/><path d="M10 40c0-16 8-28 26-30M18 12c-4 6-2 12 4 12s6-8 0-10"/><circle cx="10" cy="10" r="2" fill="currentColor"/></svg>
 <svg class="corner bl" viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><path d="M4 54V14c0-6 4-10 10-10h40"/><path d="M10 40c0-16 8-28 26-30M18 12c-4 6-2 12 4 12s6-8 0-10"/><circle cx="10" cy="10" r="2" fill="currentColor"/></svg>
@@ -136,7 +137,7 @@ legend{font-size:15px;font-style:italic;color:var(--soft);padding:0;margin-botto
   <div><p class="g-top">You are cordially invited</p><p class="g-sub">a special letter awaits you</p></div>
   <div class="env" aria-hidden="true">
     <div class="env-back"></div>
-    <div class="letter"><p class="l-occ" data-k="occasion"></p><p class="l-name" data-k="name"></p><svg class="leaf" viewBox="0 0 130 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M4 10h48M78 10h48"/><path d="M52 10c-5-5-11-6-16-4 4 4 10 5 16 4zM78 10c5-5 11-6 16-4-4 4-10 5-16 4z" fill="currentColor" fill-opacity=".2"/><use href="#berryLine" x="57" y="0" width="16" height="18" style="color:var(--rose)"/></svg></div>
+    <div class="letter"><p class="l-occ" data-k="occasion"></p><p class="l-name" data-k="name"></p><svg class="leaf" viewBox="0 0 130 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M4 10h48M78 10h48"/><path d="M52 10c-5-5-11-6-16-4 4 4 10 5 16 4zM78 10c5-5 11-6 16-4-4 4-10 5-16 4z" fill="currentColor" fill-opacity=".2"/><use href="#berryLine" x="56" y="0" width="18" height="20" style="color:var(--berry);--calyx-on:var(--calyx)"/></svg></div>
     <svg class="env-front" viewBox="0 0 300 200" preserveAspectRatio="none"><path d="M0 0L150 112L0 200Z" fill="#ecd5ce" stroke="#d9bcb6"/><path d="M300 0L150 112L300 200Z" fill="#ecd5ce" stroke="#d9bcb6"/><path d="M0 200L150 98L300 200Z" fill="#f3e3de" stroke="#d9bcb6"/></svg>
     <div class="flap"><svg viewBox="0 0 300 120" preserveAspectRatio="none"><path d="M0 0H300L150 120Z" fill="#f6e8e4" stroke="#d9bcb6"/></svg><span class="seal"><svg viewBox="0 0 60 60"><path d="M55.14 25.18Q57 30 55.14 34.82Q53.28 39.64 51.33 44.51Q49.37 49.37 44.59 51.51Q39.8 53.65 34.9 55.13Q30 56.6 25.22 54.85Q20.43 53.1 15.46 51.31Q10.48 49.52 8.51 44.62Q6.53 39.72 4.77 34.86Q3 30 4.67 25.1Q6.35 20.2 8.84 15.77Q11.33 11.33 15.88 9.12Q20.43 6.9 25.22 4.75Q30 2.6 34.9 4.47Q39.8 6.35 44.16 8.91Q48.53 11.47 50.9 15.92Q53.28 20.36 55.14 25.18Z" fill="#8a3f54"/><circle cx="30" cy="30" r="19.5" fill="none" stroke="#6c2c3f" stroke-width="1.3"/><circle cx="30" cy="30" r="17.6" fill="none" stroke="#f6e8e4" stroke-opacity=".35" stroke-width=".8"/><use href="#berryLine" x="17.5" y="15.5" width="25" height="27" style="color:#f6e8e4"/><path d="M13 21a19 19 0 0 1 9-9" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2" stroke-linecap="round"/></svg></span></div>
   </div>
@@ -153,7 +154,7 @@ legend{font-size:15px;font-style:italic;color:var(--soft);padding:0;margin-botto
       <label class="ph" id="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Tap to add a photo<input id="pin" type="file" accept="image/*" hidden></label>
     </div>
     <h1 data-k="name"></h1>
-    <svg class="leaf" viewBox="0 0 130 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M4 10h48M78 10h48"/><path d="M52 10c-5-5-11-6-16-4 4 4 10 5 16 4zM78 10c5-5 11-6 16-4-4 4-10 5-16 4z" fill="currentColor" fill-opacity=".2"/><use href="#berryLine" x="57" y="0" width="16" height="18" style="color:var(--rose)"/></svg>
+    <svg class="leaf" viewBox="0 0 130 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M4 10h48M78 10h48"/><path d="M52 10c-5-5-11-6-16-4 4 4 10 5 16 4zM78 10c5-5 11-6 16-4-4 4-10 5-16 4z" fill="currentColor" fill-opacity=".2"/><use href="#berryLine" x="56" y="0" width="18" height="20" style="color:var(--berry);--calyx-on:var(--calyx)"/></svg>
     <p class="date" data-k="dateText"></p>
     <svg class="hint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
   </section>
@@ -161,7 +162,7 @@ legend{font-size:15px;font-style:italic;color:var(--soft);padding:0;margin-botto
   <section class="pg inner" aria-label="Event details">
     <h2>Celebrate with us</h2>
     <p class="sub" data-k="dateText"></p>
-    <svg class="leaf" viewBox="0 0 130 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M4 10h48M78 10h48"/><path d="M52 10c-5-5-11-6-16-4 4 4 10 5 16 4zM78 10c5-5 11-6 16-4-4 4-10 5-16 4z" fill="currentColor" fill-opacity=".2"/><use href="#berryLine" x="57" y="0" width="16" height="18" style="color:var(--rose)"/></svg>
+    <svg class="leaf" viewBox="0 0 130 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M4 10h48M78 10h48"/><path d="M52 10c-5-5-11-6-16-4 4 4 10 5 16 4zM78 10c5-5 11-6 16-4-4 4-10 5-16 4z" fill="currentColor" fill-opacity=".2"/><use href="#berryLine" x="56" y="0" width="18" height="20" style="color:var(--berry);--calyx-on:var(--calyx)"/></svg>
     <div class="events" id="events"></div>
     <p class="note" data-k="note"></p>
     <p class="host">With love, <span data-k="parents"></span></p>
@@ -171,7 +172,7 @@ legend{font-size:15px;font-style:italic;color:var(--soft);padding:0;margin-botto
   <section class="pg inner" id="rsvpPg" aria-label="RSVP" hidden>
     <h2>Kindly respond</h2>
     <p class="sub">We would be grateful for your reply by <span data-k="rsvpBy"></span></p>
-    <svg class="leaf" viewBox="0 0 130 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M4 10h48M78 10h48"/><path d="M52 10c-5-5-11-6-16-4 4 4 10 5 16 4zM78 10c5-5 11-6 16-4-4 4-10 5-16 4z" fill="currentColor" fill-opacity=".2"/><use href="#berryLine" x="57" y="0" width="16" height="18" style="color:var(--rose)"/></svg>
+    <svg class="leaf" viewBox="0 0 130 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M4 10h48M78 10h48"/><path d="M52 10c-5-5-11-6-16-4 4 4 10 5 16 4zM78 10c5-5 11-6 16-4-4 4-10 5-16 4z" fill="currentColor" fill-opacity=".2"/><use href="#berryLine" x="56" y="0" width="18" height="20" style="color:var(--berry);--calyx-on:var(--calyx)"/></svg>
     <form id="rsvp" novalidate>
       <label class="f">Name<input type="text" name="name" id="rname" autocomplete="name" required></label>
       <fieldset><legend>Will you attend?</legend>
@@ -180,9 +181,9 @@ legend{font-size:15px;font-style:italic;color:var(--soft);padding:0;margin-botto
           <label class="choice"><input type="radio" name="going" value="no"><span>Regretfully declines</span></label>
         </div>
       </fieldset>
-      <label class="f">A blessing for the little one (optional)<textarea name="note" rows="2"></textarea></label>
+      <label class="f">A blessing for the little one (optional)<textarea name="note" rows="4" placeholder="Write a short message or blessing"></textarea></label>
       <p class="small" id="err" role="alert"></p>
-      <button class="btn" type="submit">Prepare my reply</button>
+      <button class="btn" type="submit">Send my reply</button>
     </form>
     <div class="done thx" id="thanks" hidden role="status"><svg class="berry-ic lg" aria-hidden="true"><use href="#berryLine"/></svg><h3>Thank you</h3><p id="thxMsg"></p><button class="btn ghost" id="again" type="button">Change my reply</button></div>
       <div class="done" id="done" hidden>
